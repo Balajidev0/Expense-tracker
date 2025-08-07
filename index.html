@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income Expense Tracker</title>
+  <script defer src="script.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+
+  <!-- Header + Export -->
+  <header class="bg-blue-600 text-white py-6 shadow-md relative">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl font-bold mb-2">💰 My Income & Expense Tracker</h1>
+      <p class="text-lg font-light">Track your finances with ease and clarity</p>
+    </div>
+    <div class="absolute right-4 top-4 space-x-2">
+      <button id="toggle-dark" class="bg-gray-800 hover:bg-gray-700 text-white text-sm px-4 py-1 rounded">Toggle Dark Mode</button> 
+      <button id="download-csv" class="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-1 rounded">Export CSV</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-3xl mx-auto mt-8 p-6 bg-white shadow-lg rounded-lg dark:bg-gray-900 dark:text-white">
+    <!-- Balance Summary -->
+    <div class="grid grid-cols-3 gap-4 text-center mb-6">
+      <div class="bg-green-100 rounded-lg py-4 dark:bg-green-900">
+        <p class="text-sm">Income</p>
+        <p id="total-income" class="text-green-600 font-bold text-lg">₹0</p>
+      </div>
+      <div class="bg-red-100 rounded-lg py-4 dark:bg-red-900">
+        <p class="text-sm">Expenses</p>
+        <p id="total-expense" class="text-red-600 font-bold text-lg">₹0</p>
+      </div>
+      <div class="bg-blue-100 rounded-lg py-4 dark:bg-blue-900">
+        <p class="text-sm">Balance</p>
+        <p id="net-balance" class="text-blue-600 font-bold text-lg">₹0</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="mb-4">
+      <input id="description" type="text" placeholder="Description" class="border rounded p-2 w-full mb-2 dark:bg-gray-800" />
+      <input id="amount" type="number" placeholder="Amount (+ for income, - for expense)" class="border rounded p-2 w-full mb-2 dark:bg-gray-800" />
+      <select id="category" class="border rounded p-2 w-full mb-2 dark:bg-gray-800">
+        <option value="General">General</option>
+        <option value="Salary">Salary</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Transport">Transport</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Other">Other</option>
+      </select>
+      <div class="flex justify-between items-center mb-2">
+        <div class="space-x-4 text-sm">
+          <label><input type="radio" name="filter" value="all" checked class="mr-1">All</label>
+          <label><input type="radio" name="filter" value="income" class="mr-1">Income</label>
+          <label><input type="radio" name="filter" value="expense" class="mr-1">Expense</label>
+        </div>
+        <button id="reset-btn" class="text-sm text-red-500 hover:underline">Reset</button>
+      </div>
+      <button id="add-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded w-full transition-all">Add Entry</button>
+    </div>
+
+    <!-- Entry List -->
+    <ul id="entry-list" class="divide-y divide-gray-200 dark:divide-gray-700"></ul>
+
+    <!-- Chart -->
+    <div class="mt-10">
+      <h2 class="text-xl font-semibold mb-2">Expense Breakdown</h2>
+      <canvas id="expense-chart" class="bg-white rounded dark:bg-gray-800"></canvas>
+    </div>
+  </main>
+
+  <footer class="text-center text-sm text-gray-500 mt-10 mb-4 dark:text-gray-400">
+    &copy; 2025 Income Tracker by Your Name. All rights reserved.
+  </footer>
+</body>
+</html>
